@@ -1,6 +1,15 @@
-// src/pages/TermsAndConditions.tsx
 import React from "react";
+import type { Metadata } from "next";
 import LegalLayout from "@/components/legal";
+
+export const metadata: Metadata = {
+    title: "Terms & Conditions",
+    description:
+        "Platform User Terms for Sevenfold — the all-in-one agentic research workspace.",
+    alternates: {
+        canonical: "/terms",
+    },
+};
 
 const TermsAndConditions: React.FC = () => (
     <LegalLayout

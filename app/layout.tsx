@@ -15,8 +15,14 @@ const geistMono = Geist_Mono({
     subsets: ["latin"],
 });
 
+const SITE_URL = "https://sevenfold.so";
+
 export const metadata: Metadata = {
-    title: "Sevenfold - All-In-One Agentic Research Workspace",
+    metadataBase: new URL(SITE_URL),
+    title: {
+        default: "Sevenfold – All-In-One Agentic Research Workspace",
+        template: "%s | Sevenfold",
+    },
     description:
         "Sevenfold unifies discovery, reading, annotation and writing into one project-aware platform.",
     keywords: [
@@ -35,14 +41,15 @@ export const metadata: Metadata = {
         title: "Sevenfold – All-In-One Agentic Research Workspace",
         description:
             "Sevenfold unifies discovery, reading, annotation and writing into one project-aware platform.",
-        url: "https://sevenfold.so/",
+        url: SITE_URL,
         siteName: "Sevenfold",
         images: [
             {
-                url: "https://sevenfold.so/og-image.jpg", // Replace with your actual Open Graph image
+                url: "/og-image.jpg",
                 width: 1200,
                 height: 630,
                 alt: "Sevenfold – All-In-One Agentic Research Workspace",
+                type: "image/jpeg",
             },
         ],
         locale: "en_US",
@@ -50,14 +57,25 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
+        site: "@sevenfoldso",
         title: "Sevenfold – All-In-One Agentic Research Workspace",
         description:
             "Sevenfold unifies discovery, reading, annotation and writing into one project-aware platform.",
-        creator: "@sevenfold", // Replace with your actual Twitter handle
-        images: ["https://sevenfold.so/twitter-image.jpg"], // Replace with your actual Twitter image
+        creator: "@kevskgs",
+        images: ["/og-image.jpg"],
+    },
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+        },
     },
     alternates: {
-        canonical: "https://sevenfold.so/",
+        canonical: "/",
     },
 };
 

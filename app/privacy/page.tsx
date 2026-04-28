@@ -1,6 +1,15 @@
-// src/pages/PrivacyPolicy.tsx
 import React from "react";
+import type { Metadata } from "next";
 import LegalLayout from "@/components/legal";
+
+export const metadata: Metadata = {
+    title: "Privacy Policy",
+    description:
+        "Privacy Policy for Sevenfold — how we collect, use, and protect your data.",
+    alternates: {
+        canonical: "/privacy",
+    },
+};
 
 const PrivacyPolicy: React.FC = () => (
     <LegalLayout
