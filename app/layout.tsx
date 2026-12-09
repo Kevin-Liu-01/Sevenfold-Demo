@@ -17,6 +17,27 @@ const geistMono = Geist_Mono({
 
 const SITE_URL = "https://sevenfold.so";
 
+const KEVIN = {
+    "@type": "Person",
+    "@id": "https://www.kevinliu.studio/#kevin",
+    name: "Kevin Liu",
+    url: "https://www.kevinliu.studio",
+    sameAs: [
+        "https://github.com/Kevin-Liu-01",
+        "https://x.com/kevskgs",
+        "https://www.linkedin.com/in/kevin-liu-princeton",
+    ],
+};
+
+const JSON_LD = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Sevenfold",
+    url: SITE_URL,
+    author: KEVIN,
+    creator: KEVIN,
+}).replace(/</g, "\\u003c");
+
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
     title: {
@@ -92,6 +113,12 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en">
+            <head>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON_LD }}
+                />
+            </head>
             <body
                 className={`${geistSans.variable} ${geistMono.variable} antialiased`}
             >

@@ -142,7 +142,13 @@ export const Footer: React.FC = () => {
         <div className="mt-24 pt-8 border-t border-white/10 text-center text-sm text-stone-500">
           <p>
             &copy; {new Date().getFullYear()} Sevenfold, Inc. All rights
-            reserved.
+            reserved. ·{" "}
+            <a
+              href="https://www.kevinliu.studio"
+              className="hover:text-black transition-colors"
+            >
+              Kevin Liu
+            </a>
           </p>
         </div>
       </div>
